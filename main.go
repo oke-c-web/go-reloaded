@@ -2,22 +2,32 @@ package main
 
 import (
 	"fmt"
-	"strconv"
+	"os"
 )
 
-func hexToDex(hexStr string) (int64, error) {
-
-	return strconv.ParseInt(hexStr, 16, 64)
-
-}
-
-func binToDex(binStr string) (int64, error) {
-
-	return strconv.ParseInt(binStr, 2, 64)
-
-}
-
 func main() {
-	fmt.Println(binToDex("10"))
-	fmt.Println(hexToDex("1E"))
+
+	if len(os.Args) != 3 {
+		fmt.Println("Usage: go run . input.txt output.txt")
+		return
+	}
+
+	inputFile := os.Args[1]
+	outputFile := os.Args[2]
+
+	data, err := os.ReadFile(inputFile)
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		return
+	}
+
+	text := string(data)
+
+	text = ProcessText(text)
+
+	err = os.WriteFile(outputFile, []byte(text), 0644)
+	if err != nil {
+		fmt.Println("Error writing file:", err)
+		return
+	}
 }
