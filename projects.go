@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
-	"regexp"
+	// 	"fmt"
+	// 	"regexp"
 	"strconv"
 	"strings"
 )
@@ -23,7 +23,7 @@ func Hex(str string) string {
 	return strings.Join(w, " ")
 }
 
-func Hex(str string) string {
+func Bin(str string) string {
 	w := strings.Fields(str)
 
 	for i := 0; i < len(w); i++ {
@@ -39,7 +39,6 @@ func Hex(str string) string {
 	return strings.Join(w, " ")
 }
 
-
 func up(str string) string {
 	w := strings.Fields(str)
 
@@ -47,14 +46,13 @@ func up(str string) string {
 		if w[i] == "(up)" && i > 0 {
 			s := w[i-1]
 			if len(s) > 0 {
-				w[i-1] = strings.ToUpper(s[1:])
+				w[i-1] = strings.ToUpper(s)
 				w = append(w[:i], w[i+1:]...)
 			}
 		}
 	}
 	return strings.Join(w, " ")
 }
-
 
 func low(str string) string {
 	w := strings.Fields(str)
@@ -63,7 +61,7 @@ func low(str string) string {
 		if w[i] == "(low)" && i > 0 {
 			s := w[i-1]
 			if len(s) > 0 {
-				w[i-1] = strings.ToLower(s[1:])
+				w[i-1] = strings.ToLower(s)
 				w = append(w[:i], w[i+1:]...)
 			}
 		}
@@ -71,8 +69,7 @@ func low(str string) string {
 	return strings.Join(w, " ")
 }
 
-
-func cap(str string) string {
+func upperN(str string) string {
 	w := strings.Fields(str)
 
 	for i := 0; i < len(w); i++ {
@@ -119,6 +116,3 @@ func cap(str string) string {
 	}
 	return strings.Join(w, " ")
 }
-
-
-

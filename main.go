@@ -22,11 +22,16 @@ func main() {
 		os.Exit(1)
 	}
 
-	// 3. Transform the text
-	result := transform(string(data))
+	input := string(data)
+	output := Hex(input)
+	output = Bin(output)
+	output = up(output)
+	output = low(output)
+	output = cap(output)
+	output = upperN(output)
 
 	// 4. Write to output file
-	err = os.WriteFile(outputFile, []byte(result), 0644)
+	err = os.WriteFile(outputFile, []byte(output), 0644)
 	if err != nil {
 		fmt.Println("Error writing file:", err)
 		os.Exit(1)
