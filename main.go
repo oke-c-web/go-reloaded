@@ -9,7 +9,7 @@ func main() {
 	// 1. Validate arguments
 	if len(os.Args) != 3 {
 		fmt.Println("Usage: go run . input.txt output.txt")
-		os.Exit(1)
+		return
 	}
 
 	inputFile := os.Args[1]
@@ -19,7 +19,7 @@ func main() {
 	data, err := os.ReadFile(inputFile)
 	if err != nil {
 		fmt.Println("Error reading file:", err)
-		os.Exit(1)
+		return
 	}
 
 	input := string(data)
@@ -29,11 +29,12 @@ func main() {
 	output = low(output)
 	output = cap(output)
 	output = upperN(output)
+	output = vowel(output)
 
 	// 4. Write to output file
 	err = os.WriteFile(outputFile, []byte(output), 0644)
 	if err != nil {
 		fmt.Println("Error writing file:", err)
-		os.Exit(1)
+		return
 	}
 }

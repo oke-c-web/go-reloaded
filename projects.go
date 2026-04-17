@@ -69,7 +69,7 @@ func low(str string) string {
 	return strings.Join(w, " ")
 }
 
-func upperN(str string) string {
+func cap(str string) string {
 	w := strings.Fields(str)
 
 	for i := 0; i < len(w); i++ {
@@ -84,7 +84,7 @@ func upperN(str string) string {
 	return strings.Join(w, " ")
 }
 
-func cap(str string) string {
+func upperN(str string) string {
 	w := strings.Fields(str)
 
 	for i := 0; i < len(w); i++ {
@@ -115,4 +115,33 @@ func cap(str string) string {
 		}
 	}
 	return strings.Join(w, " ")
+}
+
+func vowel(st string) string {
+	word := strings.Fields(st)
+
+	for i := 0; i < len(word); i++ {
+		if word[i] == "a" || word[i] == "an" || word[i] == "A" || word[i] == "An" {
+			next := word[i+1]
+			if i+1 < len(word) && strings.ContainsAny(string(next[0]), "aeiouhAEIOUH") {
+				if word[i] == "An" {
+					if word[i] == "An" {
+
+					} else {
+						word[i] = "an"
+					}
+				} else {
+					if word[i] == "A" {
+						if word[i] == "A" {
+
+						} else {
+							word[i] = "a"
+						}
+					}
+				}
+			}
+		}
+	}
+	return strings.Join(word, " ")
+
 }

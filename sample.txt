@@ -1,11 +1,11 @@
-1*1E (hex) files were added
-2*It has been 10 (bin) years
-3*Ready, set, gg (up) !
-4*I should stop SHOUTING (low)
-5*Welcome to the Brooklyn bridge (cap)
-6*This is so exciting (up, 2)
-7*This is so exciting (low, 2)
-8*This is so exciting (cap, 2)
-9*I was thinking ... You were right
-10*I am exactly how they describe me: ' awesome '
-11*There it was. A amazing rock!
+*his 1E (hex) files were added
+*It has been 10 (bin) years
+*Ready, set, go (up) !
+*I should stop SHOUTING (low)
+*Welcome to the Brooklyn bridge (cap)
+*This is so exciting (up, 2)
+*This is so exciting (low, 2)
+*This is so exciting (cap, 2)
+*I was thinking ... You were right
+*I am exactly how they describe me: ' awesome '
+*There it was. A amazing rock!
