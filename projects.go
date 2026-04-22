@@ -2,7 +2,8 @@ package main
 
 import (
 	// 	"fmt"
-	// 	"regexp"
+
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -122,26 +123,48 @@ func vowel(st string) string {
 
 	for i := 0; i < len(word); i++ {
 		if word[i] == "a" || word[i] == "an" || word[i] == "A" || word[i] == "An" {
-			next := word[i+1]
-			if i+1 < len(word) && strings.ContainsAny(string(next[0]), "aeiouhAEIOUH") {
-				if word[i] == "An" {
-					if word[i] == "An" {
+			if i+1 < len(word) {
+				next := word[i+1]
+				if strings.ContainsAny(string(next[0]), "aeiouhAEIOUH") {
+					if word[i] == "A" {
+						word[i] = "An"
 
 					} else {
 						word[i] = "an"
 					}
-				} else {
-					if word[i] == "A" {
-						if word[i] == "A" {
 
-						} else {
-							word[i] = "a"
-						}
+				} else {
+					if word[i] == "An" {
+						word[i] = "A"
+					} else {
+						word[i] = "a"
 					}
+
 				}
+
 			}
+
 		}
 	}
 	return strings.Join(word, " ")
 
+}
+
+func punct(punc string) string {
+	str := regexp.MustCompile(`\s*([.,;?!]+)`)
+	punc = str.ReplaceAllLiteralString(punc, "$1")
+
+	st := regexp.MustCompile(`([.,;?!]+)\s*`)
+	punc = st.ReplaceAllLiteralString(punc, "$1 $2")
+
+	return punc
+}
+
+func quotes(ote string) string {
+	str := regexp.MustCompile(`'\s*(.*?)\s*'`)
+	ote = str.ReplaceAllLiteralString(ote, "'$1'")
+	st := regexp.MustCompile(`"\s*(.*?)\s*"`)
+	ote = st.ReplaceAllLiteralString(ote, `"$1"`)
+
+	return ote
 }
