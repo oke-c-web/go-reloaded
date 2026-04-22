@@ -30,6 +30,8 @@ func main() {
 	output = cap(output)
 	output = upperN(output)
 	output = vowel(output)
+	output = punct(output)
+	output = quotes(output)
 
 	// 4. Write to output file
 	err = os.WriteFile(outputFile, []byte(output), 0644)
@@ -37,4 +39,6 @@ func main() {
 		fmt.Println("Error writing file:", err)
 		return
 	}
+
+	fmt.Println("MAIN FILE DONE")
 }
