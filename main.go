@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"go-reloaded/transform"
+	
 	"os"
 )
 
@@ -22,7 +22,9 @@ func main() {
 		fmt.Println("Error reading file:", err)
 		return
 	}
-result := transformText(string(data))
+
+		result := processText(string(data))
+
 
 	// 4. Write to output file
 	err = os.WriteFile(outputFile, []byte(result), 0644)
