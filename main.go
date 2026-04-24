@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	
+
 	"os"
 )
 
@@ -23,8 +23,7 @@ func main() {
 		return
 	}
 
-		result := processText(string(data))
-
+	result := processText(string(data))
 
 	// 4. Write to output file
 	err = os.WriteFile(outputFile, []byte(result), 0644)
@@ -33,5 +32,5 @@ func main() {
 		return
 	}
 
-	fmt.Println("MAIN FILE DONE")
+	fmt.Println("processing done")
 }

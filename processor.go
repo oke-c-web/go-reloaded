@@ -1,9 +1,9 @@
 package main
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
-	"regexp"
 )
 
 func Hex(str string) string {
@@ -39,7 +39,6 @@ func Bin(str string) string {
 	}
 	return strings.Join(w, " ")
 }
-
 
 func Up(str string) string {
 	w := strings.Fields(str)
@@ -123,8 +122,6 @@ func UpperN(str string) string {
 	return strings.Join(w, " ")
 }
 
-
-
 func Punctuation(punc string) string {
 	str := regexp.MustCompile(`\s*([.,;?!]+)`)
 	punc = str.ReplaceAllString(punc, "$1")
@@ -135,8 +132,6 @@ func Punctuation(punc string) string {
 	return punc
 }
 
-
-
 func Quotes(ote string) string {
 	str := regexp.MustCompile(`'\s*(.*?)\s*'`)
 	ote = str.ReplaceAllString(ote, "'$1'")
@@ -146,7 +141,6 @@ func Quotes(ote string) string {
 
 	return ote
 }
-
 
 func Article(st string) string {
 	word := strings.Fields(st)
@@ -180,17 +174,23 @@ func Article(st string) string {
 
 }
 
-
 // Main processing pipeline
 func processText(text string) string {
-	text = Hex(text)
-	text = Bin(text)
-	text = Up(text)
-	text = Low(text)
-	text = Cap(text)
-	text = UpperN(text)
-	text = Punctuation(text)
-	text = Quotes(text)
-	text = Article(text)
-	return text
+	lines := strings.Split(text, "\n")
+
+	for i, line := range lines {
+		line = Hex(line)
+		line = Bin(line)
+		line = Up(line)
+		line = Low(line)
+		line = Cap(line)
+		line = UpperN(line)
+		line = Punctuation(line)
+		line = Quotes(line)
+		line = Article(line)
+
+		lines[i] = line
+	}
+
+	return strings.Join(lines, "\n")
 }
