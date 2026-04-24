@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"go-reloaded/transform"
 	"os"
 )
 
@@ -21,20 +22,10 @@ func main() {
 		fmt.Println("Error reading file:", err)
 		return
 	}
-
-	input := string(data)
-	output := Hex(input)
-	output = Bin(output)
-	output = up(output)
-	output = low(output)
-	output = cap(output)
-	output = upperN(output)
-	output = vowel(output)
-	output = punct(output)
-	output = quotes(output)
+result := transformText(string(data))
 
 	// 4. Write to output file
-	err = os.WriteFile(outputFile, []byte(output), 0644)
+	err = os.WriteFile(outputFile, []byte(result), 0644)
 	if err != nil {
 		fmt.Println("Error writing file:", err)
 		return
