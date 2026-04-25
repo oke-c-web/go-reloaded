@@ -59,9 +59,9 @@ func TestUpperN(t *testing.T) {
 	}
 }
 
-func TestArticleReverse(t *testing.T) {
+func TestArticle(t *testing.T) {
 	input := "There it was. A amazing rock!"
-	expected := ""
+	expected := "There it was. An amazing rock!"
 	result := Article(input)
 	if result != expected {
 		t.Errorf("got %q, want %q", result, expected)
@@ -70,7 +70,7 @@ func TestArticleReverse(t *testing.T) {
 
 func TestPunctuation(t *testing.T) {
 	input := "I was thinking ... You were right"
-	expected := ""
+	expected := "I was thinking... You were right"
 	result := Punctuation(input)
 	if result != expected {
 		t.Errorf("got %q, want %q", result, expected)
